@@ -39,3 +39,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
   - *References and sources:*
     - Nothing outside this folder was changed, apart from scratch files. Nothing was committed.
 
+
+## Release Notes (Patched / Dual-Platform)
+
+See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog.
+- **Uppercase `SHORT`/`LONG` String-Literal Corruptions:** Fixed 4 room descriptions in `src/QMROOMS.C` (`"in a SHORT corridor"`, `"in a LONG passageway"`, `"in the SHORT Hallway"`, `"in a LONG stone passageway"`).

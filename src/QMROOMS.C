@@ -90,7 +90,7 @@ struct room qmrooms[200]={
      11,255,0,255},
 
 #ifdef GCWINNT
-     {"in a SHORT corridor",              /*  Room 002     */
+     {"in a short corridor",              /*  Room 002     */
 #else
      {"in a short corridor",              /*  Room 002     */
 #endif
@@ -314,7 +314,7 @@ struct room qmrooms[200]={
      22,24,255,255},
 
 #ifdef GCWINNT
-     {"in a LONG passageway",            /*  Room 024       */
+     {"in a long passageway",            /*  Room 024       */
 #else
      {"in a long passageway",            /*  Room 024       */
 #endif
@@ -1368,7 +1368,7 @@ struct room qmrooms[200]={
      255,127,255,129},
 
 #ifdef GCWINNT
-     {"in the SHORT Hallway",   /*  Room 129                  */
+     {"in the Short Hallway",   /*  Room 129                  */
 #else
      {"in the Short Hallway",   /*  Room 129                  */
 #endif
@@ -1512,7 +1512,7 @@ struct room qmrooms[200]={
      141,255,255,255},
 
 #ifdef GCWINNT
-     {"in a LONG stone passageway",   /*  Room 143        */
+     {"in a long stone passageway",   /*  Room 143        */
 #else
      {"in a long stone passageway",   /*  Room 143        */
 #endif
