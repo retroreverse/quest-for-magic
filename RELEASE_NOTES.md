@@ -8,3 +8,4 @@
 
 - Unified `#ifdef GCWINNT` `src/` builds for both DOS (MajorBBS 6.2 / WG2) and NT (Worldgroup 3.x).
 - Frozen `byte-exact` tag preserves the original unmodified shipping binaries.
+- **NT `long` Command Broken (`QMCMDS.C`):** Fixed `{"LONG", lonrou, 0}` on NT back to `{"long", lonrou, 0}` so the `long` command works after input lowercasing.

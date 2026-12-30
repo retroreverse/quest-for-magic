@@ -265,11 +265,7 @@ struct arrent cmdarr[]={
      {"lecture", qmsayrou,1},
      {"lick",    nasty,1},
      {"lie",     lierou,1},
-#ifdef GCWINNT
-     {"LONG",    lonrou,0},
-#else
      {"long",    lonrou,0},
-#endif
      {"look",    qmlokrou,0},
      {"love",    becute,1},
      {"maim",    qmbemean,1},
