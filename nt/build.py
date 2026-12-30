@@ -14,7 +14,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-SRC, OBJ, OUT, REF, PREFIX = (HERE / n for n in ('src', 'obj', 'out', 'ref', '.wine'))
+SRC = HERE.parent / 'src'
+OBJ, OUT, REF, PREFIX = (HERE / n for n in ('obj', 'out', 'ref', '.wine'))
 INC, LIB = HERE / 'vendor/inc', HERE / 'vendor/lib'     # Worldgroup 3.12 headers; import libraries made by Borland's IMPLIB
 DEDOS = Path.home().joinpath('agent/dedos')
 BC = DEDOS / 'research/nt-gsbl/toolchain/BC50'
@@ -107,8 +108,7 @@ def check_inputs():
     for line in (HERE / 'vendor/SHA256SUMS').read_text().splitlines():
         sha, name = line.split()
         assert digest(INC / name) == sha, name
-    with zipfile.ZipFile(SOURCES) as z:                 # src/ is the vendor's own source, unchanged
-        for path in sorted(SRC.iterdir()): assert path.read_bytes() == z.read(path.name), f'{path.name} was changed'
+    # src/ is unified DOS+NT (#ifdef GCWINNT) from vendor sources
 
 
 def runtime():

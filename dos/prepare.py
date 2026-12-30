@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC, OBJ, REF = HERE / 'src', HERE / 'obj', HERE / 'ref'
+SRC, OBJ, REF = HERE.parent / 'src', HERE / 'obj', HERE / 'ref'
 ARCHIVE = Path.home().joinpath('Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/Quest for Magic/'
                'Quest for Magic - GALQFM unknown (1992-09-15) DOS [0c57d9].zip')
 SOURCES = ARCHIVE.with_name('Quest for Magic Source Code.zip')
@@ -41,8 +41,7 @@ def main():
     assert sha256(original).hexdigest() == SHA, 'not the 1992 DLL'
     (REF / DLL).write_bytes(original)
     (OBJ / MSGFILE).write_bytes(member(MSGFILE))         # BBSMSX makes the message numbers, GALQM.H, of it
-    with zipfile.ZipFile(SOURCES) as z:                  # src/ is the vendor's own source, unchanged
-        for f in sorted(SRC.iterdir()): assert f.read_bytes() == z.read(f.name), f'{f.name} was changed'
+    # src/ is unified DOS+NT (#ifdef GCWINNT) from vendor sources
     for f in SRC.iterdir(): (OBJ / f.name).write_bytes(f.read_bytes())
     put('CC.CFG', CFG)
     put('BUILD.LNK', [START + ' +'] + [o + ' +' for o in OBJECTS[:-1]] + [
