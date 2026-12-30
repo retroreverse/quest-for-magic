@@ -32,7 +32,9 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 > Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
 
-- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+  - **P0 (NT `QFM-OB1`):** Blank registration terminates host on R34 NT.
+  - **P1 (`Q-02`/`Q-04`/`Q-05`):** Modeled 32-bit struct layout conflicts with `.BCR` schema; failed ritual removes quest objects; rejected offering lost or misdirected.
 - **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
   - *References and sources:*
     - Nothing outside this folder was changed, apart from scratch files. Nothing was committed.
