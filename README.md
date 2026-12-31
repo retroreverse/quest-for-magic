@@ -28,17 +28,16 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Historical Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Original quirks are preserved on the `byte-exact` tag; all applied fixes are listed under **Release Notes** below.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **P0 (NT `QFM-OB1`):** Blank registration terminates host on R34 NT.
   - **P1 (`Q-02`/`Q-04`/`Q-05`):** Modeled 32-bit struct layout conflicts with `.BCR` schema; failed ritual removes quest objects; rejected offering lost or misdirected.
 - **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
   - *References and sources:*
     - Nothing outside this folder was changed, apart from scratch files. Nothing was committed.
-
 
 ## Release Notes (Patched / Dual-Platform)
 
